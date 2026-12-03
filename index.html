@@ -179,6 +179,19 @@ details.panel:not([open]) { padding: 14px 22px; }
 details.panel:not([open])::after { content: ""; display: block; height: 4px; background: var(--folder-2); }
 .panel > .intro { margin-top: 6px; color: var(--ink-2); max-width: 70ch; }
 
+/* abstract and conclusion */
+.abstract { margin-top: 64px; }
+.abstract + .topbar { margin-top: 48px; }
+.abstract p, .conclusion p, .findings { max-width: 76ch; }
+.abstract p + p, .conclusion p + p { margin-top: 12px; }
+.abstract p:first-of-type, .conclusion > p:first-of-type { font-weight: 700; }
+.findings { margin: 14px 0 14px; padding: 0; list-style: none; counter-reset: f; }
+.findings li { counter-increment: f; position: relative; padding: 12px 14px 12px 52px; background: var(--white); border: 3px solid var(--ink); }
+.findings li + li { margin-top: 10px; }
+.findings li::before { content: counter(f); position: absolute; left: 12px; top: 12px; width: 26px; height: 26px; display: grid; place-items: center;
+  background: var(--loud); border: 3px solid var(--ink); font-family: var(--pix); font-size: 13px; font-weight: 700; }
+.findings b { display: block; margin-bottom: 4px; }
+
 /* notebook */
 .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .npage { position: relative; border: 3px solid var(--ink); background: var(--white); padding: 12px 30px 12px 14px; background-image: linear-gradient(transparent 27px, #e8dfc6 28px); background-size: 100% 28px; }
@@ -332,6 +345,13 @@ table.conf caption { caption-side: top; text-align: left; color: var(--ink-2); f
 </head>
 <body>
 <div class="page">
+
+<section class="panel abstract" aria-label="Abstract">
+  <h2>ABSTRACT</h2>
+  <p>A brain-computer interface (BCI) is a system that reads signals from the brain and turns them into commands for a machine, like moving a cursor or a robotic arm, without the person moving a muscle. Can a machine like that tell what you're doing just from your brain waves? This project tests that on real brainwave recordings.</p>
+  <p>When you move a hand, a brain rhythm called the mu rhythm gets quieter over the parts of the brain that control movement. The same thing occurs when you only imagine the movement. Sensors on the scalp (EEG) can pick this up. We built a program that reads these signals for a brain-computer interface research project. The model learned from 13 people, and here it runs in your browser on a 14th person it has never seen.</p>
+  <p>In the game, you're a new intern at a brain lab. You look at 4s of real brain signal from Volunteer 9 and guess what they were doing. Then the lab computer, RIEMANN (our program), makes its own guess, and you find out who was right. There are three shifts of five rounds each: real movements, imagined movements, and a harder "left, right, or resting?" question. Each shift unlocks a page of the lab notebook that links the project to what we studied in Frontiers of Science. Below the game, you can see the program's actual math for the last round you played, and the lab archive lets you test it on every recording.</p>
+</section>
 
 <div class="topbar"><span>Fall 2026</span><span>Zitong Wang and Cole Chua</span></div>
 
@@ -601,6 +621,20 @@ table.conf caption { caption-side: top; text-align: left; color: var(--ink-2); f
 </section>
   </div>
 </details>
+
+<section class="panel conclusion" aria-label="Conclusion">
+  <h2>CONCLUSION</h2>
+  <p>So, can a machine read your mind? From four sensors on the scalp, it can read a little.</p>
+  <ol class="findings">
+    <li><b>It can tell when someone is moving a hand.</b> We first asked two yes/no questions: "left hand or resting?" and "right hand or resting?" With two possible answers, chance level is 50%. The decoder scored above chance on all four tasks. For real movements it scored 80% for the left hand (96 of 120 trials) and 68% for the right (82 of 120). For imagined movements it scored 58% for the left hand (70 of 120) and 72% for the right (86 of 119). All four are above chance in a binomial test (p &lt; 0.05).</li>
+    <li><b>It can't tell which hand.</b> With all three answers allowed (left, right or resting), chance level is 33%. The decoder scored 52% on real movements (93 of 180) and 45% on imagined ones (80 of 179). Both are above chance, but most of that comes from telling movement apart from rest.</li>
+    <li><b>Why it can't.</b> In theory, moving the left hand quiets the right side of the brain, but in Volunteer 9 the mu rhythm dropped on both sides about equally for either hand. Part of it is our method. Four scalp sensors give a very incomplete picture because the skull spreads signals out. The decoder was also never adjusted to Volunteer 9, and all results come from one person with about 120 trials per question.</li>
+    <li><b>Imagining is usually weaker than moving.</b> Imagined trials scored lower on three of the four yes/no tasks, which fits the idea that imagining a movement produces a weaker version of the brain activity for doing it (Jeannerod, 1994).</li>
+  </ol>
+
+  <h3>Implications</h3>
+  <p>Even without knowing which hand, a decoder that detects "trying to move" is useful. Because it works on imagined movement too, this has implications for disabled people to serve as a switch tool. BCIs like this are also being tested in stroke rehabilitation. When the patient imagines moving a weak arm, the system responds by stimulating the arm's muscles. Moreover, working without calibration makes these systems easier to use. Finally, even four sensors could detect an intention to move well above chance. As the technology improves, brain recordings will reveal more, which is why some researchers argue that brain data needs legal protection of its own.</p>
+</section>
 
 <section class="panel credits" aria-label="Credits">
   <h2>Bibliography</h2>
